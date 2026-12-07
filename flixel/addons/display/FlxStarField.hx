@@ -62,6 +62,7 @@ class FlxStarField2D extends FlxStarField
 	}
 }
 
+#if !openfl_2d_only
 class FlxStarField3D extends FlxStarField
 {
 	public var center(default, null):FlxPoint;
@@ -103,6 +104,7 @@ class FlxStarField3D extends FlxStarField
 		super.update(elapsed);
 	}
 }
+#end
 
 private class FlxStarField extends FlxSprite
 {
@@ -124,11 +126,18 @@ private class FlxStarField extends FlxSprite
 		for (i in 0...StarAmount)
 		{
 			var star = new FlxStar();
+			#if !openfl_2d_only
 			star.index = i;
+			#end
 			star.x = FlxG.random.int(0, Width);
 			star.y = FlxG.random.int(0, Height);
+			#if openfl_2d_only
+			// Keep the seeded RNG sequence for existing 2D star fields and replays.
+			FlxG.random.float();
+			#else
 			star.d = 1;
 			star.r = FlxG.random.float() * Math.PI * 2;
+			#end
 			_stars.push(star);
 		}
 	}
@@ -187,11 +196,15 @@ private class FlxStarField extends FlxSprite
 
 private class FlxStar
 {
+	#if !openfl_2d_only
 	public var index:Int;
+	#end
 	public var x:Float;
 	public var y:Float;
+	#if !openfl_2d_only
 	public var d:Float;
 	public var r:Float;
+	#end
 	public var speed:Float;
 
 	public function new() {}
