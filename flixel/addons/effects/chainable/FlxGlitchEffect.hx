@@ -1,8 +1,10 @@
 package flixel.addons.effects.chainable;
 
 import flixel.math.FlxPoint;
+import flixel.util.FlxBitmapDataUtil;
 import flixel.util.FlxColor;
 import flixel.util.FlxDestroyUtil;
+import openfl.Vector;
 import openfl.display.BitmapData;
 import openfl.geom.Point;
 import openfl.geom.Rectangle;
@@ -118,6 +120,8 @@ class FlxGlitchEffect implements IFlxEffect
 				_pixels.fillRect(_pixels.rect, FlxColor.TRANSPARENT);
 			}
 
+			var rects = new Vector<Float>();
+			var transforms = new Vector<Float>();
 			var p:Int = 0;
 			if (direction == HORIZONTAL)
 			{
@@ -128,7 +132,7 @@ class FlxGlitchEffect implements IFlxEffect
 						_flashRect.bottom = bitmapData.height;
 					_flashPoint.setTo(FlxG.random.int(-strength, strength) + strength, p);
 					p += Std.int(_flashRect.height);
-					_pixels.copyPixels(bitmapData, _flashRect, _flashPoint);
+					FlxBitmapDataUtil.addPart(rects, transforms, _flashRect.x, _flashRect.y, _flashRect.width, _flashRect.height, _flashPoint.x, _flashPoint.y);
 				}
 			}
 			else
@@ -140,9 +144,10 @@ class FlxGlitchEffect implements IFlxEffect
 						_flashRect.right = bitmapData.width;
 					_flashPoint.setTo(p, FlxG.random.int(-strength, strength) + strength);
 					p += Std.int(_flashRect.width);
-					_pixels.copyPixels(bitmapData, _flashRect, _flashPoint);
+					FlxBitmapDataUtil.addPart(rects, transforms, _flashRect.x, _flashRect.y, _flashRect.width, _flashRect.height, _flashPoint.x, _flashPoint.y);
 				}
 			}
+			FlxBitmapDataUtil.drawParts(_pixels, bitmapData, rects, transforms);
 		}
 
 		if (_pixels != null)

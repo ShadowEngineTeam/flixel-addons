@@ -1,9 +1,12 @@
 package flixel.addons.effects.chainable;
 
 import flixel.math.FlxPoint;
+import flixel.util.FlxBitmapDataUtil;
 import flixel.util.FlxColor;
 import flixel.util.FlxDestroyUtil;
+import openfl.Vector;
 import openfl.display.BitmapData;
+import openfl.geom.ColorTransform;
 import openfl.geom.Matrix;
 import openfl.geom.Point;
 import openfl.geom.Rectangle;
@@ -174,17 +177,29 @@ class FlxOutlineEffect implements IFlxEffect
 	{
 		_pixels.fillRect(_pixels.rect, FlxColor.TRANSPARENT);
 
-		for (y in 0...bitmapData.height)
-		{
-			for (x in 0...bitmapData.width)
-			{
-				var c:FlxColor = bitmapData.getPixel32(x, y);
-				if (c.alpha > threshold)
-				{
-					surroundPixel(x, y, thickness * 2);
-				}
-			}
-		}
+		// What is above the threshold in the color of the outline, stretched one way and then the other
+		var brush:Int = thickness * 2;
+		var solid = bitmapData.clone();
+		@:privateAccess solid.__moveToGPU();
+		solid.colorTransform(solid.rect, new ColorTransform(0, 0, 0, 255, color.red, color.green, color.blue, -threshold * 255));
+
+		var stretched = new BitmapData(bitmapData.width + brush, bitmapData.height, true, FlxColor.TRANSPARENT);
+		drawRepeated(stretched, solid, brush, 1, 0);
+		drawRepeated(_pixels, stretched, brush, 0, 1);
+		if (color.alpha < 255)
+			_pixels.colorTransform(_pixels.rect, new ColorTransform(1, 1, 1, color.alphaFloat));
+
+		solid.dispose();
+		stretched.dispose();
+	}
+
+	static function drawRepeated(dest:BitmapData, source:BitmapData, count:Int, x:Int, y:Int):Void
+	{
+		var rects = new Vector<Float>();
+		var transforms = new Vector<Float>();
+		for (i in 0...count)
+			FlxBitmapDataUtil.addPart(rects, transforms, 0, 0, source.width, source.height, x * i, y * i);
+		FlxBitmapDataUtil.drawParts(dest, source, rects, transforms);
 	}
 
 	function drawNormal(iterations:Int):Void
@@ -229,11 +244,6 @@ class FlxOutlineEffect implements IFlxEffect
 		_pixels.draw(_borderPixels, _matrix);
 	}
 
-	function surroundPixel(x:Int, y:Int, brush:Float):BitmapData
-	{
-		_pixels.fillRect(new Rectangle(x, y, brush, brush), color);
-		return _pixels;
-	}
 }
 
 /** @since 2.1.0 */

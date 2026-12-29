@@ -177,6 +177,7 @@ class FlxTrailArea extends FlxSprite
 		{
 			_counter = 0;
 			_areaPixels.lock();
+			@:privateAccess _areaPixels.__moveToGPU();
 			// Color transform bitmap
 			var cTrans = new ColorTransform(redMultiplier, greenMultiplier, blueMultiplier, alphaMultiplier, redOffset, greenOffset, blueOffset, alphaOffset);
 			_areaPixels.colorTransform(new Rectangle(0, 0, _areaPixels.width, _areaPixels.height), cTrans);

@@ -128,6 +128,7 @@ class FlxScrollingText extends FlxBasic
 		//	CLS
 		var pixels:BitmapData = data.sprite.pixels;
 		pixels.fillRect(pixels.rect, FlxColor.TRANSPARENT);
+		@:privateAccess pixels.__moveToGPU();
 
 		//	Shift the current contents of the buffer along by "speed" pixels
 		data.shiftRect.x = data.x;

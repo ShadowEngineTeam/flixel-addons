@@ -109,7 +109,9 @@ class FlxEffectSprite extends FlxSprite
 		else
 		{
 			FlxDestroyUtil.dispose(pixels);
-			pixels = target.framePixels.clone();
+			var copy = target.framePixels.clone();
+			@:privateAccess copy.__moveToGPU();
+			pixels = copy;
 		}
 
 		_effectOffset.set(0, 0);

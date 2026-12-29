@@ -217,10 +217,14 @@ class FlxShapeLightning extends FlxShapeLine
 			dh = Std.int(-up + (strokeBuffer / 2));
 		}
 
+		// All of it in one draw
+		FlxSpriteUtil.beginDraw(FlxColor.TRANSPARENT, FlxSpriteUtil.getDefaultLineStyle(lineStyle));
 		for (l in list_segs)
 		{
-			FlxSpriteUtil.drawLine(this, l.ax + dw, l.ay + dh, l.bx + dw, l.by + dh, lineStyle);
+			FlxSpriteUtil.flashGfx.moveTo(l.ax + dw, l.ay + dh);
+			FlxSpriteUtil.flashGfx.lineTo(l.bx + dw, l.by + dh);
 		}
+		FlxSpriteUtil.endDraw(this);
 
 		redrawFilter();
 		shapeDirty = true;

@@ -2,8 +2,10 @@ package flixel.addons.effects.chainable;
 
 import flixel.math.FlxMath;
 import flixel.math.FlxPoint;
+import flixel.util.FlxBitmapDataUtil;
 import flixel.util.FlxColor;
 import flixel.util.FlxDestroyUtil;
+import openfl.Vector;
 import openfl.display.BitmapData;
 import openfl.geom.Point;
 import openfl.geom.Rectangle;
@@ -131,6 +133,8 @@ class FlxWaveEffect implements IFlxEffect
 		}
 
 		var length = (direction == HORIZONTAL) ? bitmapData.height : bitmapData.width;
+		var rects = new Vector<Float>();
+		var transforms = new Vector<Float>();
 		var p:Int = 0;
 		while (p < length)
 		{
@@ -177,10 +181,12 @@ class FlxWaveEffect implements IFlxEffect
 				_flashPoint.setTo(p, strength + pixelOffset);
 				_flashRect.setTo(p, 0, size, bitmapData.height);
 			}
-			_pixels.copyPixels(bitmapData, _flashRect, _flashPoint);
+			FlxBitmapDataUtil.addPart(rects, transforms, _flashRect.x, _flashRect.y, _flashRect.width, _flashRect.height, Math.ffloor(_flashPoint.x),
+				Math.ffloor(_flashPoint.y));
 
 			p += size;
 		}
+		FlxBitmapDataUtil.drawParts(_pixels, bitmapData, rects, transforms);
 		FlxDestroyUtil.dispose(bitmapData);
 
 		return _pixels.clone();
