@@ -256,7 +256,7 @@ class FlxRuntimeShader extends FlxGraphicsShader
 	public function getFloat(name:String):Null<Float>
 	{
 		var prop:ShaderParameter<Float> = Reflect.field(this.data, name);
-		if (prop == null || prop.value.length == 0)
+		if (prop == null || prop.value == null || prop.value.length == 0)
 		{
 			trace('Shader float property ${name} not found.');
 			return null;
@@ -288,7 +288,7 @@ class FlxRuntimeShader extends FlxGraphicsShader
 	public function getInt(name:String):Null<Int>
 	{
 		var prop:ShaderParameter<Int> = Reflect.field(this.data, name);
-		if (prop == null || prop.value.length == 0)
+		if (prop == null || prop.value == null || prop.value.length == 0)
 		{
 			trace('Shader int property ${name} not found.');
 			return null;
@@ -320,7 +320,7 @@ class FlxRuntimeShader extends FlxGraphicsShader
 	public function getBool(name:String):Null<Bool>
 	{
 		var prop:ShaderParameter<Bool> = Reflect.field(this.data, name);
-		if (prop == null || prop.value.length == 0)
+		if (prop == null || prop.value == null || prop.value.length == 0)
 		{
 			trace('Shader bool property ${name} not found.');
 			return null;
