@@ -185,7 +185,7 @@ class FlxTrailArea extends FlxSprite
 			// Copy the graphics of all sprites on the renderBitmap
 			for (member in group.members)
 			{
-				if (member.exists)
+				if (member != null && member.exists)
 				{
 					var finalX = member.x - x - member.offset.x;
 					var finalY = member.y - y - member.offset.y;
